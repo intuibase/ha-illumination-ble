@@ -6,7 +6,7 @@ def fields(keys, values):
     assert len(keys) == len(values), (keys, values)
     return dict(zip(keys, values, strict=True))
 
-CARD_KEYS = "name invalid_entity waiting setting off_subtitle calm_subtitle turn_on turn_off brightness brightness_aria brightness_hint mood calm effect_aria tempo speed local automations service_error confirmation_timeout description"
+CARD_KEYS = "name invalid_entity waiting retry_connection connecting setting off_subtitle calm_subtitle turn_on turn_off brightness brightness_aria brightness_hint mood calm effect_aria tempo speed local automations service_error confirmation_timeout description"
 DASHBOARD_KEYS = "title view_title tagline intro footer_title automations settings"
 CONFIG_KEYS = "title description devices dashboard dashboard_name no_devices_selected no_devices_found device_not_found already_configured"
 EFFECT_KEYS = "off combination waves sequential slow_glow chasing slow_fade twinkle steady"
@@ -28,7 +28,9 @@ Already configured. Choose light sets in the integration options.
         "card": fields(CARD_KEYS, """
 Christmas lights
 Choose a light entity (entity: light.…)
-Waiting for a connection
+Unavailable. Retrying automatically.
+Retry connection
+Connecting…
 Setting the lights…
 A quiet moment. Ready when you are.
 Soft, steady light
@@ -95,7 +97,9 @@ Integracja już istnieje. Zestawy lampek wybierzesz w jej ustawieniach.
         "card": fields(CARD_KEYS, """
 Lampki choinkowe
 Wybierz encję światła (entity: light.…)
-Czekam na połączenie
+Brak połączenia. Ponawiam automatycznie.
+Połącz ponownie
+Łączę…
 Ustawiam światło…
 Chwila ciszy. Gotowe, kiedy zechcesz.
 Spokojne, ciepłe światło
@@ -162,7 +166,9 @@ Bereits eingerichtet. Wähle die Lichterketten in den Integrationsoptionen aus.
         "card": fields(CARD_KEYS, """
 Lichterkette
 Wähle eine Licht-Entität aus (entity: light.…)
-Warte auf Verbindung
+Nicht verbunden. Automatischer Neuversuch.
+Erneut verbinden
+Verbindung wird hergestellt…
 Licht wird eingestellt…
 Ein ruhiger Moment. Bereit, wenn du es bist.
 Sanftes, gleichmäßiges Licht
@@ -229,7 +235,9 @@ La integración ya está configurada. Elige los conjuntos de luces en sus opcion
         "card": fields(CARD_KEYS, """
 Luces navideñas
 Elige una entidad de luz (entity: light.…)
-Esperando conexión
+Sin conexión. Reintentando automáticamente.
+Reintentar conexión
+Conectando…
 Ajustando las luces…
 Un momento de calma. Listas cuando quieras.
 Luz suave y constante

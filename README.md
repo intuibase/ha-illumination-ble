@@ -34,6 +34,11 @@ Click the photo to view the controller label.
 Requirements: **Home Assistant 2026.9.2 or newer**, its **Bluetooth** integration
 and a Bluetooth adapter within range of your lights.
 
+The adapter must support reliable active BLE connections; discovery alone is
+not enough for control. Check HA's [adapter compatibility list](https://www.home-assistant.io/connectivity/bluetooth/#installing-a-usb-bluetooth-adapter)
+before choosing hardware. An ESPHome Bluetooth proxy with active connections
+enabled can also provide the connection.
+
 1. Open **HACS → menu → Custom repositories**.
 2. Add `https://github.com/intuibase/ha-illumination-ble` with the category **Integration**.
 3. Download **I Illumination BLE** and restart Home Assistant.
@@ -91,6 +96,11 @@ If the update fails, the card displays an error and returns to the last
 confirmed value. Availability and connection errors are shown separately
 for each light set.
 
+Status checks run every 60 seconds. A failed check is retried 15 seconds after
+the attempt finishes, even when the dashboard is closed. An unavailable light
+shows its last connection error and a **Retry connection** button, which requests
+a fresh status check without reloading the integration.
+
 ### Dashboard and custom cards
 
 Enable the dashboard during setup or through integration options. The
@@ -117,7 +127,7 @@ reload resources and refresh your browser:
 lovelace:
   resource_mode: yaml
   resources:
-    - url: /illumination_ble/illumination-light-card.js?v=1.0.0
+    - url: /illumination_ble/illumination-light-card.js?v=1.0.1
       type: module
 ```
 

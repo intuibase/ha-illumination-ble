@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Retry failed status checks after 15 seconds, with normal 60-second polling restored after recovery.
+- Add a translated **Retry connection** button for unavailable lights using HA's native entity update action.
+- Show the last connection error on each unavailable light card.
+- Verify automatic recovery after repeated timeouts and manual retry without opening or reloading a dashboard.
+
 ## 1.0.0
 
 - First stable release of the Home Assistant integration and standalone Python BLE API.

@@ -14,7 +14,9 @@
     "card": {
       "name": "Christmas lights",
       "invalid_entity": "Choose a light entity (entity: light.…)",
-      "waiting": "Waiting for a connection",
+      "waiting": "Unavailable. Retrying automatically.",
+      "retry_connection": "Retry connection",
+      "connecting": "Connecting…",
       "setting": "Setting the lights…",
       "off_subtitle": "A quiet moment. Ready when you are.",
       "calm_subtitle": "Soft, steady light",
@@ -94,7 +96,9 @@
     "card": {
       "name": "Lampki choinkowe",
       "invalid_entity": "Wybierz encję światła (entity: light.…)",
-      "waiting": "Czekam na połączenie",
+      "waiting": "Brak połączenia. Ponawiam automatycznie.",
+      "retry_connection": "Połącz ponownie",
+      "connecting": "Łączę…",
       "setting": "Ustawiam światło…",
       "off_subtitle": "Chwila ciszy. Gotowe, kiedy zechcesz.",
       "calm_subtitle": "Spokojne, ciepłe światło",
@@ -174,7 +178,9 @@
     "card": {
       "name": "Lichterkette",
       "invalid_entity": "Wähle eine Licht-Entität aus (entity: light.…)",
-      "waiting": "Warte auf Verbindung",
+      "waiting": "Nicht verbunden. Automatischer Neuversuch.",
+      "retry_connection": "Erneut verbinden",
+      "connecting": "Verbindung wird hergestellt…",
       "setting": "Licht wird eingestellt…",
       "off_subtitle": "Ein ruhiger Moment. Bereit, wenn du es bist.",
       "calm_subtitle": "Sanftes, gleichmäßiges Licht",
@@ -254,7 +260,9 @@
     "card": {
       "name": "Luces navideñas",
       "invalid_entity": "Elige una entidad de luz (entity: light.…)",
-      "waiting": "Esperando conexión",
+      "waiting": "Sin conexión. Reintentando automáticamente.",
+      "retry_connection": "Reintentar conexión",
+      "connecting": "Conectando…",
       "setting": "Ajustando las luces…",
       "off_subtitle": "Un momento de calma. Listas cuando quieras.",
       "calm_subtitle": "Luz suave y constante",

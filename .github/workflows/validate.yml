@@ -49,6 +49,7 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - run: npm run test:brightness
       - run: npm run test:language
+      - run: npm run test:reconnect
       - run: >-
           docker run --rm --network none -v "$GITHUB_WORKSPACE:/work:ro" -w /work
           --entrypoint python ghcr.io/home-assistant/home-assistant:2026.9.2
