@@ -1,0 +1,7 @@
+# Optional Compose override for a separate local HA instance.
+services:
+  homeassistant:
+    container_name: illumination-ha-test
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:8124:8123"

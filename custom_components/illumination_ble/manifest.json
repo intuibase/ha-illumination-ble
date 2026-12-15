@@ -1,0 +1,24 @@
+{
+  "domain": "illumination_ble",
+  "name": "I Illumination",
+  "bluetooth": [
+    {
+      "service_uuid": "0000ff00-0000-1000-8000-00805f9b34fb",
+      "connectable": true
+    }
+  ],
+  "codeowners": [
+    "@intuibase"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "bluetooth",
+    "lovelace"
+  ],
+  "documentation": "https://github.com/intuibase/ha-illumination-ble#readme",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/intuibase/ha-illumination-ble/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.2.3"
+}

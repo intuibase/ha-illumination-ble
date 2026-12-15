@@ -1,0 +1,91 @@
+blueprint:
+  name: "Lichterketten · Abendzeitplan [DE]"
+  description: "Schaltet die ausgewählten Lichterketten zu den festgelegten Zeiten ein und aus. Wähle Helligkeitsregelung oder einen Lichteffekt. Ein Effekt schaltet das Gerät in den Effektmodus."
+  domain: automation
+  input:
+    lights:
+      name: "Lichterketten"
+      selector:
+        entity:
+          filter:
+            - integration: illumination_ble
+              domain: light
+          multiple: true
+    on_time:
+      name: "Einschaltzeit"
+      default: "16:00:00"
+      selector:
+        time:
+    off_time:
+      name: "Ausschaltzeit"
+      default: "23:00:00"
+      selector:
+        time:
+    mode:
+      name: "Lichtstimmung"
+      default: "off"
+      selector:
+        select:
+          options:
+            - label: "Ruhiges Licht · Helligkeitsregelung"
+              value: "off"
+            - label: "Kombination"
+              value: "combination"
+            - label: "Wellen"
+              value: "waves"
+            - label: "Sequenziell"
+              value: "sequential"
+            - label: "Langsames Aufleuchten"
+              value: "slow_glow"
+            - label: "Lauflicht"
+              value: "chasing"
+            - label: "Langsames Ausblenden"
+              value: "slow_fade"
+            - label: "Funkeln"
+              value: "twinkle"
+            - label: "Dauerlicht"
+              value: "steady"
+    brightness:
+      name: "Helligkeit"
+      description: "Nur im Helligkeitsmodus verwendet; schaltet auf gleichmäßiges Licht um."
+      default: 50
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+triggers:
+  - trigger: time
+    at: !input on_time
+    id: "on"
+  - trigger: time
+    at: !input off_time
+    id: "off"
+variables:
+  lighting_mode: !input mode
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.id == 'off' }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input lights
+      - conditions:
+          - condition: template
+            value_template: "{{ lighting_mode == 'off' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              brightness_pct: !input brightness
+    default:
+      - action: light.turn_on
+        target:
+          entity_id: !input lights
+        data:
+          effect: !input mode
+mode: single

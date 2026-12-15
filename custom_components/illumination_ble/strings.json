@@ -1,0 +1,77 @@
+{
+  "title": "I Illumination",
+  "config": {
+    "flow_title": "I Illumination · {name}",
+    "step": {
+      "user": {
+        "title": "Choose your lights",
+        "description": "Select one or more light sets. To discover new sets, power them on and close the phone app. The dashboard is generated automatically; you can add your own views alongside it.",
+        "data": {
+          "devices": "Light sets",
+          "create_dashboard": "Create a dashboard with custom controls",
+          "dashboard_name": "Dashboard name"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Select at least one light set.",
+      "no_devices_found": "No lights found. Check Bluetooth, turn the lights on, then reopen this form.",
+      "device_not_found": "The selected light is no longer listed. Reopen this form."
+    },
+    "abort": {
+      "already_configured": "Already configured. Choose light sets in the integration options."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Choose your lights",
+        "description": "Select one or more light sets. To discover new sets, power them on and close the phone app. The dashboard is generated automatically; you can add your own views alongside it.",
+        "data": {
+          "devices": "Light sets",
+          "create_dashboard": "Create a dashboard with custom controls",
+          "dashboard_name": "Dashboard name"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Select at least one light set.",
+      "no_devices_found": "No lights found. Check Bluetooth, turn the lights on, then reopen this form.",
+      "device_not_found": "The selected light is no longer listed. Reopen this form."
+    }
+  },
+  "entity": {
+    "select": {
+      "speed": {
+        "name": "Effect speed"
+      }
+    },
+    "light": {
+      "lights": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Calm · brightness control",
+              "combination": "Combination",
+              "waves": "Waves",
+              "sequential": "Sequential",
+              "slow_glow": "Slow glow",
+              "chasing": "Chasing",
+              "slow_fade": "Slow fade",
+              "twinkle": "Twinkle",
+              "steady": "Steady"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "control_failed": {
+      "message": "Could not control {name}: {error}"
+    },
+    "unknown_effect": {
+      "message": "Unknown lighting effect: {effect}"
+    }
+  }
+}

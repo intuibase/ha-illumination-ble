@@ -1,0 +1,77 @@
+{
+  "title": "I Illumination",
+  "config": {
+    "flow_title": "I Illumination · {name}",
+    "step": {
+      "user": {
+        "title": "Elige tus luces",
+        "description": "Selecciona uno o varios conjuntos de luces. Para descubrir conjuntos nuevos, enciéndelos y cierra la aplicación del móvil. El panel se genera automáticamente; puedes añadir tus propias vistas junto a él.",
+        "data": {
+          "devices": "Conjuntos de luces",
+          "create_dashboard": "Crear un panel con tarjetas de control personalizadas",
+          "dashboard_name": "Nombre del panel"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Selecciona al menos un conjunto de luces.",
+      "no_devices_found": "No se encontraron luces. Comprueba el Bluetooth, enciende las luces y vuelve a abrir este formulario.",
+      "device_not_found": "El conjunto seleccionado ya no aparece en la lista. Vuelve a abrir el formulario."
+    },
+    "abort": {
+      "already_configured": "La integración ya está configurada. Elige los conjuntos de luces en sus opciones."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Elige tus luces",
+        "description": "Selecciona uno o varios conjuntos de luces. Para descubrir conjuntos nuevos, enciéndelos y cierra la aplicación del móvil. El panel se genera automáticamente; puedes añadir tus propias vistas junto a él.",
+        "data": {
+          "devices": "Conjuntos de luces",
+          "create_dashboard": "Crear un panel con tarjetas de control personalizadas",
+          "dashboard_name": "Nombre del panel"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Selecciona al menos un conjunto de luces.",
+      "no_devices_found": "No se encontraron luces. Comprueba el Bluetooth, enciende las luces y vuelve a abrir este formulario.",
+      "device_not_found": "El conjunto seleccionado ya no aparece en la lista. Vuelve a abrir el formulario."
+    }
+  },
+  "entity": {
+    "select": {
+      "speed": {
+        "name": "Velocidad del efecto"
+      }
+    },
+    "light": {
+      "lights": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Luz tranquila · control de brillo",
+              "combination": "Combinación",
+              "waves": "Ondas",
+              "sequential": "Secuencial",
+              "slow_glow": "Iluminación gradual",
+              "chasing": "Luces en movimiento",
+              "slow_fade": "Desvanecimiento lento",
+              "twinkle": "Destellos",
+              "steady": "Luz fija"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "control_failed": {
+      "message": "No se pudo controlar {name}: {error}"
+    },
+    "unknown_effect": {
+      "message": "Efecto de iluminación desconocido: {effect}"
+    }
+  }
+}

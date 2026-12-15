@@ -1,0 +1,102 @@
+blueprint:
+  name: "Lights · a change at a chosen time [EN]"
+  description: "Turn on, turn off, set brightness or select an effect at a chosen time. Create several automations for different times and choose one or more light sets for each."
+  domain: automation
+  input:
+    lights:
+      name: "Light sets"
+      selector:
+        entity:
+          filter:
+            - integration: illumination_ble
+              domain: light
+          multiple: true
+    at:
+      name: "Time of change"
+      default: "18:00:00"
+      selector:
+        time:
+    operation:
+      name: "Action"
+      default: "on"
+      selector:
+        select:
+          options:
+            - label: "Turn on"
+              value: "on"
+            - label: "Turn off"
+              value: "off"
+            - label: "Set brightness"
+              value: brightness
+            - label: "Choose an effect"
+              value: effect
+    brightness:
+      name: "Brightness"
+      description: "Used only in brightness mode; switches the lights to steady light."
+      default: 30
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    effect:
+      name: "Lighting effect"
+      description: "Used for the choose-effect action."
+      default: "steady"
+      selector:
+        select:
+          options:
+            - label: "Combination"
+              value: "combination"
+            - label: "Waves"
+              value: "waves"
+            - label: "Sequential"
+              value: "sequential"
+            - label: "Slow glow"
+              value: "slow_glow"
+            - label: "Chasing"
+              value: "chasing"
+            - label: "Slow fade"
+              value: "slow_fade"
+            - label: "Twinkle"
+              value: "twinkle"
+            - label: "Steady"
+              value: "steady"
+triggers:
+  - trigger: time
+    at: !input at
+variables:
+  operation: !input operation
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'off' }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input lights
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'brightness' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              brightness_pct: !input brightness
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'effect' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              effect: !input effect
+    default:
+      - action: light.turn_on
+        target:
+          entity_id: !input lights
+mode: single

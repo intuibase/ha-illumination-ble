@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "illumination-ble"
+version = "0.2.3"
+description = "Local BLE API for I Illumination / Jumi Christmas lights"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["bleak>=1.0,<4"]
+
+[project.urls]
+Homepage = "https://github.com/intuibase/ha-illumination-ble"
+Issues = "https://github.com/intuibase/ha-illumination-ble/issues"
+Source = "https://github.com/intuibase/ha-illumination-ble"
+
+[project.scripts]
+illumination = "illumination_ble.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

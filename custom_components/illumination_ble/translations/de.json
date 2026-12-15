@@ -1,0 +1,77 @@
+{
+  "title": "I Illumination",
+  "config": {
+    "flow_title": "I Illumination · {name}",
+    "step": {
+      "user": {
+        "title": "Lichterketten auswählen",
+        "description": "Wähle eine oder mehrere Lichterketten aus. Schalte neue Lichterketten ein und schließe die Handy-App, damit sie gefunden werden. Das Dashboard wird automatisch erstellt; eigene Ansichten kannst du daneben hinzufügen.",
+        "data": {
+          "devices": "Lichterketten",
+          "create_dashboard": "Dashboard mit eigenen Steuerkarten erstellen",
+          "dashboard_name": "Name des Dashboards"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Wähle mindestens eine Lichterkette aus.",
+      "no_devices_found": "Keine Lichterketten gefunden. Prüfe Bluetooth, schalte die Lichterketten ein und öffne dieses Formular erneut.",
+      "device_not_found": "Die ausgewählte Lichterkette ist nicht mehr aufgelistet. Öffne das Formular erneut."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet. Wähle die Lichterketten in den Integrationsoptionen aus."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lichterketten auswählen",
+        "description": "Wähle eine oder mehrere Lichterketten aus. Schalte neue Lichterketten ein und schließe die Handy-App, damit sie gefunden werden. Das Dashboard wird automatisch erstellt; eigene Ansichten kannst du daneben hinzufügen.",
+        "data": {
+          "devices": "Lichterketten",
+          "create_dashboard": "Dashboard mit eigenen Steuerkarten erstellen",
+          "dashboard_name": "Name des Dashboards"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Wähle mindestens eine Lichterkette aus.",
+      "no_devices_found": "Keine Lichterketten gefunden. Prüfe Bluetooth, schalte die Lichterketten ein und öffne dieses Formular erneut.",
+      "device_not_found": "Die ausgewählte Lichterkette ist nicht mehr aufgelistet. Öffne das Formular erneut."
+    }
+  },
+  "entity": {
+    "select": {
+      "speed": {
+        "name": "Effektgeschwindigkeit"
+      }
+    },
+    "light": {
+      "lights": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Ruhiges Licht · Helligkeitsregelung",
+              "combination": "Kombination",
+              "waves": "Wellen",
+              "sequential": "Sequenziell",
+              "slow_glow": "Langsames Aufleuchten",
+              "chasing": "Lauflicht",
+              "slow_fade": "Langsames Ausblenden",
+              "twinkle": "Funkeln",
+              "steady": "Dauerlicht"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "control_failed": {
+      "message": "{name} konnte nicht gesteuert werden: {error}"
+    },
+    "unknown_effect": {
+      "message": "Unbekannter Lichteffekt: {effect}"
+    }
+  }
+}

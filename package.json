@@ -1,0 +1,12 @@
+{
+  "name": "ha-illumination-ble-tests",
+  "private": true,
+  "scripts": {
+    "test:brightness": "node tests_frontend/brightness.cjs",
+    "test:language": "node tests_frontend/language.cjs",
+    "test:ha-frontend": "node tests_frontend/ha-dashboard.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

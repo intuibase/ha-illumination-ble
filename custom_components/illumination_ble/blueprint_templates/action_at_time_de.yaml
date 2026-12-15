@@ -1,0 +1,102 @@
+blueprint:
+  name: "Lichterketten · Änderung zu einer Uhrzeit [DE]"
+  description: "Zu einer festgelegten Uhrzeit einschalten, ausschalten, die Helligkeit einstellen oder einen Effekt wählen. Erstelle mehrere Automationen für unterschiedliche Uhrzeiten und wähle jeweils eine oder mehrere Lichterketten."
+  domain: automation
+  input:
+    lights:
+      name: "Lichterketten"
+      selector:
+        entity:
+          filter:
+            - integration: illumination_ble
+              domain: light
+          multiple: true
+    at:
+      name: "Zeitpunkt der Änderung"
+      default: "18:00:00"
+      selector:
+        time:
+    operation:
+      name: "Aktion"
+      default: "on"
+      selector:
+        select:
+          options:
+            - label: "Einschalten"
+              value: "on"
+            - label: "Ausschalten"
+              value: "off"
+            - label: "Helligkeit einstellen"
+              value: brightness
+            - label: "Effekt auswählen"
+              value: effect
+    brightness:
+      name: "Helligkeit"
+      description: "Nur im Helligkeitsmodus verwendet; schaltet auf gleichmäßiges Licht um."
+      default: 30
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    effect:
+      name: "Lichteffekt"
+      description: "Wird für die Aktion zur Effektauswahl verwendet."
+      default: "steady"
+      selector:
+        select:
+          options:
+            - label: "Kombination"
+              value: "combination"
+            - label: "Wellen"
+              value: "waves"
+            - label: "Sequenziell"
+              value: "sequential"
+            - label: "Langsames Aufleuchten"
+              value: "slow_glow"
+            - label: "Lauflicht"
+              value: "chasing"
+            - label: "Langsames Ausblenden"
+              value: "slow_fade"
+            - label: "Funkeln"
+              value: "twinkle"
+            - label: "Dauerlicht"
+              value: "steady"
+triggers:
+  - trigger: time
+    at: !input at
+variables:
+  operation: !input operation
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'off' }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input lights
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'brightness' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              brightness_pct: !input brightness
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'effect' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              effect: !input effect
+    default:
+      - action: light.turn_on
+        target:
+          entity_id: !input lights
+mode: single

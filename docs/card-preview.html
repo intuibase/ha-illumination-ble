@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lights · card preview</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#f2f1e9;color:#243b31;font-family:system-ui,sans-serif}
+  main{max-width:950px;margin:64px auto;padding:0 28px}.tag{font-size:10px;letter-spacing:2px;color:#6b7b68;font-weight:650}
+  h1{font-size:clamp(28px,5vw,43px);font-weight:500;letter-spacing:-1.6px;max-width:600px;line-height:1.15;margin:15px 0}
+  .intro{color:#6b776a;font-size:14px;line-height:1.7;max-width:570px;margin-bottom:32px}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+  footer{color:#7d8878;font-size:11px;margin:22px 0;line-height:1.8}
+  @media(max-width:650px){main{margin-top:32px}.cards{grid-template-columns:1fr}}
+</style>
+<main>
+  <div class="tag">I ILLUMINATION · PREVIEW</div>
+  <illumination-dashboard-text id="intro"></illumination-dashboard-text>
+  <label>HA language (demo): <select id="language"><option value="en">English</option><option value="pl">Polski</option><option value="de">Deutsch</option><option value="es">Español</option></select></label>
+<div style="height:24px"></div>
+  <div class="cards"><illumination-light-card id="tree"></illumination-light-card><illumination-light-card id="window"></illumination-light-card></div>
+  <footer>Interactive preview with demo data. These controls do not operate physical devices.<br>The selector simulates the HA profile language. In Home Assistant the language is selected automatically.</footer>
+  <pre id="test-results" hidden></pre>
+</main>
+<script src="../custom_components/illumination_ble/www/illumination-light-card.js"></script>
+<script>
+  const effects = ["off", "Kombinacja", "Falowe", "Sekwencyjne", "Powolne świecenie", "Błyskanie", "Powolne gaszenie", "Miganie", "Stałe"];
+  const calls = [];
+  const hass = {
+    locale: {language: "en"},
+    states: {
+      "light.choinka": {state:"on", attributes:{friendly_name:"Choinka w salonie",stored_brightness:128,effect:"Falowe",effect_list:effects}},
+      "select.choinka_speed": {state:"1×", attributes:{options:["0.5×","1×","2×"]}},
+      "light.okno": {state:"off", attributes:{friendly_name:"Zimowy parapet",brightness:48,effect:null,effect_list:effects}},
+      "select.okno_speed": {state:"0.5×", attributes:{options:["0.5×","1×","2×"]}},
+    },
+    async callService(domain, service, data) {
+      calls.push({domain,service,data});
+      const state = this.states[data.entity_id];
+      if(domain === "light") {
+        state.state = service === "turn_off" ? "off" : "on";
+        if(data.brightness_pct !== undefined) {state.attributes.brightness = data.brightness_pct / 100 * 255;state.attributes.effect="off";}
+        if(data.effect !== undefined) state.attributes.effect=data.effect;
+      } else state.state=data.option;
+      render();
+    }
+  };
+  const tree = document.querySelector("#tree");
+  const second = document.querySelector("#window");
+  tree.setConfig({entity:"light.choinka",speed_entity:"select.choinka_speed"});
+  second.setConfig({entity:"light.okno",speed_entity:"select.okno_speed"});
+  const intro=document.querySelector("#intro");intro.setConfig({variant:"header"});
+  document.querySelector("#language").onchange=event=>{hass.locale.language=event.target.value;render();};
+  function render(){document.documentElement.lang=hass.locale.language;tree.hass=hass;second.hass=hass;intro.hass=hass;}
+  render();
+  async function tests(){
+    const assert=(condition,message)=>{if(!condition)throw Error(message);};
+    assert(tree.shadowRoot.querySelector(".percent").textContent==="50%","stored brightness in effect mode");
+    tree.shadowRoot.querySelector(".power").click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(calls.at(-1).service==="turn_off","power maps to light.turn_off");
+    tree.shadowRoot.querySelector('[data-action="effect"][data-value="Falowe"]').click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(calls.at(-1).data.effect==="Falowe","effect maps to HA light service");
+    const range=tree.shadowRoot.querySelector("input");range.value=35;
+    range.dispatchEvent(new Event("input",{bubbles:true}));
+    assert(tree.shadowRoot.querySelector(".percent").textContent==="35%","live slider label");
+    range.dispatchEvent(new Event("change",{bubbles:true}));
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(calls.at(-1).data.brightness_pct===35,"slider maps to brightness percent");
+    tree.shadowRoot.querySelector('[data-action="speed"][data-value="2×"]').click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(calls.at(-1).domain==="select" && calls.at(-1).data.option==="2×","speed maps to select");
+    assert(hass.states["light.okno"].state==="off","independent sets");
+    hass.states["light.choinka"].state="unavailable";render();
+    assert([...tree.shadowRoot.querySelectorAll("button,input,select")].every(control=>control.disabled),"offline controls disabled");
+    hass.states["light.choinka"].state="on";
+    const safeName='<img src=x onerror="window.cardInjection=true">';
+    tree.setConfig({entity:"light.choinka",speed_entity:"select.choinka_speed",name:safeName});render();
+    assert(tree.shadowRoot.querySelector("h2").textContent===safeName && !tree.shadowRoot.querySelector("img"),"names render as text");
+    const normalService=hass.callService;
+    hass.callService=async()=>{throw Error("Test błędu połączenia");};
+    tree.shadowRoot.querySelector(".power").click();
+    await new Promise(resolve=>setTimeout(resolve,0));
+    assert(tree.shadowRoot.querySelector('[role="alert"]').textContent.includes("Test błędu"),"service errors visible");
+    hass.callService=normalService;
+    tree._error=null;
+    tree.setConfig({entity:"light.choinka",speed_entity:"select.choinka_speed"});
+    hass.states["light.choinka"].attributes.brightness=128;hass.states["light.choinka"].attributes.effect="Falowe";
+    hass.states["select.choinka_speed"].state="1×";render();
+    const cases={en:["Brightness","Little lights. Big atmosphere.","Waves"],de:["Helligkeit","Kleine Lichter. Große Stimmung.","Wellen"],es:["Brillo","Pequeñas luces. Un gran ambiente.","Ondas"],pl:["Jasność","Małe światła. Wielki klimat.","Falowe"]};
+    const footer=document.createElement("illumination-dashboard-text");footer.setConfig({variant:"footer"});
+    for(const [language,expected] of Object.entries(cases)){
+      hass.locale.language=language;render();footer.hass=hass;
+      assert(tree.shadowRoot.querySelector('label[for="brightness"]').textContent===expected[0],"language-only change updates controls: "+language);
+      assert(intro.shadowRoot.querySelector("h1").textContent===expected[1],"localized dashboard tagline: "+language);
+      assert(tree.shadowRoot.querySelector('option[value="Falowe"]').textContent===expected[2],"effect labels localized without changing legacy values: "+language);
+      assert(footer.shadowRoot.querySelector(".title").textContent===LOCALIZATIONS[language].dashboard.footer_title,"localized footer: "+language);
+    }
+    hass.locale.language="de-DE";render();assert(tree.shadowRoot.textContent.includes("Helligkeit"),"regional locale");
+    hass.locale.language="fr";render();assert(tree.shadowRoot.textContent.includes("Brightness"),"English fallback");
+    hass.locale.language="en";render();
+    document.documentElement.dataset.tests="passed";
+    document.querySelector("#test-results").textContent="27 browser checks passed";
+  }
+  if(location.search.includes("test=1"))tests().catch(error=>{document.documentElement.dataset.tests="failed";document.querySelector("#test-results").textContent=error.stack;});
+</script>
+</html>

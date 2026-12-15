@@ -1,0 +1,102 @@
+blueprint:
+  name: "Luces · un cambio a una hora concreta [ES]"
+  description: "Enciende, apaga, ajusta el brillo o selecciona un efecto a una hora concreta. Crea varias automatizaciones para distintas horas y elige uno o varios conjuntos para cada una."
+  domain: automation
+  input:
+    lights:
+      name: "Conjuntos de luces"
+      selector:
+        entity:
+          filter:
+            - integration: illumination_ble
+              domain: light
+          multiple: true
+    at:
+      name: "Hora del cambio"
+      default: "18:00:00"
+      selector:
+        time:
+    operation:
+      name: "Acción"
+      default: "on"
+      selector:
+        select:
+          options:
+            - label: "Encender"
+              value: "on"
+            - label: "Apagar"
+              value: "off"
+            - label: "Ajustar el brillo"
+              value: brightness
+            - label: "Elegir un efecto"
+              value: effect
+    brightness:
+      name: "Brillo"
+      description: "Solo se utiliza en el modo de brillo; cambia las luces a luz constante."
+      default: 30
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+          mode: slider
+    effect:
+      name: "Efecto de iluminación"
+      description: "Se utiliza para la acción de elegir un efecto."
+      default: "steady"
+      selector:
+        select:
+          options:
+            - label: "Combinación"
+              value: "combination"
+            - label: "Ondas"
+              value: "waves"
+            - label: "Secuencial"
+              value: "sequential"
+            - label: "Iluminación gradual"
+              value: "slow_glow"
+            - label: "Luces en movimiento"
+              value: "chasing"
+            - label: "Desvanecimiento lento"
+              value: "slow_fade"
+            - label: "Destellos"
+              value: "twinkle"
+            - label: "Luz fija"
+              value: "steady"
+triggers:
+  - trigger: time
+    at: !input at
+variables:
+  operation: !input operation
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'off' }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input lights
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'brightness' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              brightness_pct: !input brightness
+      - conditions:
+          - condition: template
+            value_template: "{{ operation == 'effect' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input lights
+            data:
+              effect: !input effect
+    default:
+      - action: light.turn_on
+        target:
+          entity_id: !input lights
+mode: single

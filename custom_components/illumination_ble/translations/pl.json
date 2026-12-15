@@ -1,0 +1,77 @@
+{
+  "title": "I Illumination",
+  "config": {
+    "flow_title": "I Illumination · {name}",
+    "step": {
+      "user": {
+        "title": "Wybierz swoje lampki",
+        "description": "Zaznacz jeden lub kilka zestawów. Aby znaleźć nowe lampki, włącz je i zamknij aplikację na telefonie. Dashboard jest generowany automatycznie; własne widoki możesz dodać obok niego.",
+        "data": {
+          "devices": "Zestawy lampek",
+          "create_dashboard": "Utwórz dashboard z własnymi kartami sterowania",
+          "dashboard_name": "Nazwa dashboardu"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Wybierz przynajmniej jeden zestaw.",
+      "no_devices_found": "Nie wykryto lampek. Sprawdź adapter Bluetooth, włącz lampki i ponownie otwórz ten formularz.",
+      "device_not_found": "Wybranego zestawu nie ma na liście. Ponownie otwórz formularz."
+    },
+    "abort": {
+      "already_configured": "Integracja już istnieje. Zestawy lampek wybierzesz w jej ustawieniach."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Wybierz swoje lampki",
+        "description": "Zaznacz jeden lub kilka zestawów. Aby znaleźć nowe lampki, włącz je i zamknij aplikację na telefonie. Dashboard jest generowany automatycznie; własne widoki możesz dodać obok niego.",
+        "data": {
+          "devices": "Zestawy lampek",
+          "create_dashboard": "Utwórz dashboard z własnymi kartami sterowania",
+          "dashboard_name": "Nazwa dashboardu"
+        }
+      }
+    },
+    "error": {
+      "no_devices_selected": "Wybierz przynajmniej jeden zestaw.",
+      "no_devices_found": "Nie wykryto lampek. Sprawdź adapter Bluetooth, włącz lampki i ponownie otwórz ten formularz.",
+      "device_not_found": "Wybranego zestawu nie ma na liście. Ponownie otwórz formularz."
+    }
+  },
+  "entity": {
+    "select": {
+      "speed": {
+        "name": "Szybkość efektu"
+      }
+    },
+    "light": {
+      "lights": {
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "off": "Spokojne · regulacja jasności",
+              "combination": "Kombinacja",
+              "waves": "Falowe",
+              "sequential": "Sekwencyjne",
+              "slow_glow": "Powolne świecenie",
+              "chasing": "Błyskanie",
+              "slow_fade": "Powolne gaszenie",
+              "twinkle": "Miganie",
+              "steady": "Stałe"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "control_failed": {
+      "message": "Nie udało się sterować zestawem {name}: {error}"
+    },
+    "unknown_effect": {
+      "message": "Nieznany efekt świecenia: {effect}"
+    }
+  }
+}
