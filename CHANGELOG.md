@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release of the Home Assistant integration and standalone Python BLE API.
+- Power, brightness, eight lighting effects and three effect speeds, with device state readback.
+- Discovery and selection of multiple light sets, with independent light and speed entities.
+- Optional named dashboard with custom controls and a brightness slider that keeps the selected value while commands complete.
+- Automatic Home Assistant language selection with English, Polish, German and Spanish interfaces.
+- Automation blueprints for schedules, power, brightness and effects.
+- HACS installation and updates, with a manual-install archive and checksums.
+- Python API and BLE protocol documentation.
+
 ## 0.2.3
 
 - Publish validated GitHub releases for HACS updates, with a manual-install archive and checksums.

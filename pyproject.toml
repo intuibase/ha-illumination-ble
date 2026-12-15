@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "illumination-ble"
-version = "0.2.3"
+version = "1.0.0"
 description = "Local BLE API for I Illumination / Jumi Christmas lights"
 license = "MIT"
 license-files = ["LICENSE"]

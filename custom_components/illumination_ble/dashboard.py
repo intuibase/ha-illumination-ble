@@ -14,7 +14,7 @@ from .const import CONF_DASHBOARD_NAME, CONF_DEVICES, DASHBOARD_PATH, DOMAIN
 from .i18n import strings
 
 _LOGGER = logging.getLogger(__name__)
-CARD_URL = "/illumination_ble/illumination-light-card.js?v=0.2.3"
+CARD_URL = "/illumination_ble/illumination-light-card.js?v=1.0.0"
 
 
 async def async_setup_card(hass):

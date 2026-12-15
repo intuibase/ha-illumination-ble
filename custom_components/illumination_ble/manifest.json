@@ -13,6 +13,7 @@
   "config_flow": true,
   "dependencies": [
     "bluetooth",
+    "http",
     "lovelace"
   ],
   "documentation": "https://github.com/intuibase/ha-illumination-ble#readme",
@@ -20,5 +21,5 @@
   "issue_tracker": "https://github.com/intuibase/ha-illumination-ble/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.2.3"
+  "version": "1.0.0"
 }
