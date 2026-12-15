@@ -14,7 +14,7 @@ for folder in ("custom_components/illumination_ble", "blueprints/automation/illu
     files.extend(path for path in sorted((root / folder).rglob("*"))
                  if path.is_file() and "__pycache__" not in path.parts and path.suffix != ".pyc")
 files.extend(root / name for name in (
-    "README.md", "docs/card-preview.png", "docs/card-preview.html",
+    "README.md", "src/illumination_ble/README.md", "docs/card-preview.png", "docs/card-preview.html",
     "docs/jumi-controller.jpg", "docs/jumi-controller-label.jpg", "LICENSE", "hacs.json"))
 assert_publishable(path.relative_to(root).as_posix() for path in files)
 with ZipFile(output, "w", ZIP_DEFLATED) as archive:

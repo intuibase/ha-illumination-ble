@@ -160,6 +160,9 @@ single action, the effect takes priority.
 
 ## Python API and CLI
 
+See the [library README](src/illumination_ble/README.md) for the API reference,
+BLE protocol, frame layout and command examples.
+
 Requires **Python 3.11 or newer**. From the repository directory:
 
 ```bash
