@@ -16,6 +16,7 @@ from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 CONNECTION_ERRORS = (BleakError, ConnectionError, OSError, TimeoutError, ValueError)
+RECONNECT_DELAY = 15
 
 
 class LampCoordinator(DataUpdateCoordinator):
@@ -42,7 +43,7 @@ class LampCoordinator(DataUpdateCoordinator):
                 async with self.session() as lamp:
                     return await lamp.refresh()
             except CONNECTION_ERRORS as exc:
-                raise UpdateFailed(str(exc)) from exc
+                raise UpdateFailed(str(exc) or type(exc).__name__, retry_after=RECONNECT_DELAY) from exc
 
     async def execute(self, operation):
         async with self._io_lock:

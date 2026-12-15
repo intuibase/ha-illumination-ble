@@ -4,6 +4,7 @@
   "scripts": {
     "test:brightness": "node tests_frontend/brightness.cjs",
     "test:language": "node tests_frontend/language.cjs",
+    "test:reconnect": "node tests_frontend/reconnect.cjs",
     "test:ha-frontend": "node tests_frontend/ha-dashboard.cjs"
   },
   "devDependencies": {

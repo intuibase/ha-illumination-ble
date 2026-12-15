@@ -72,7 +72,7 @@
     assert(calls.at(-1).domain==="select" && calls.at(-1).data.option==="2×","speed maps to select");
     assert(hass.states["light.okno"].state==="off","independent sets");
     hass.states["light.choinka"].state="unavailable";render();
-    assert([...tree.shadowRoot.querySelectorAll("button,input,select")].every(control=>control.disabled),"offline controls disabled");
+    assert([...tree.shadowRoot.querySelectorAll('button:not([data-action="reconnect"]),input,select')].every(control=>control.disabled) && !tree.shadowRoot.querySelector('[data-action="reconnect"]').disabled,"offline light controls disabled while reconnect stays available");
     hass.states["light.choinka"].state="on";
     const safeName='<img src=x onerror="window.cardInjection=true">';
     tree.setConfig({entity:"light.choinka",speed_entity:"select.choinka_speed",name:safeName});render();

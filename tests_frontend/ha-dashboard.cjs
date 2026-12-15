@@ -123,6 +123,53 @@ root=Path("/config/.storage"); root.mkdir(exist_ok=True)
   assert.deepEqual(state.errors, [], 'HA rendered configuration errors');
   assert.equal(state.cards.length,3,'Expected a header, light control and footer');
   assert.ok(state.cards.every(card=>card.rendered));
+  const unavailable = await page.evaluate(() => {
+    let card;
+    const visit = root => {
+      for (const element of root.querySelectorAll('*')) {
+        if (element.localName === 'illumination-light-card') card = element;
+        if (element.shadowRoot) visit(element.shadowRoot);
+      }
+    };
+    visit(document);
+    return {
+      retryEnabled:card.shadowRoot.querySelector('[data-action=reconnect]')?.disabled === false,
+      error:card.shadowRoot.querySelector('[role=alert]')?.textContent,
+    };
+  });
+  assert.equal(unavailable.retryEnabled,true,'Unavailable cards must allow a manual retry');
+  assert.match(unavailable.error,/outside Bluetooth range/,'HA must expose the connection error on unavailable entities');
+  const retryResult = await page.evaluate(async () => {
+    let card;
+    const visit = root => {
+      for (const element of root.querySelectorAll('*')) {
+        if (element.localName === 'illumination-light-card') card = element;
+        if (element.shadowRoot) visit(element.shadowRoot);
+      }
+    };
+    visit(document);
+    return new Promise(resolve => {
+      const timeout = setTimeout(() => resolve({ok:false,error:'Native retry action did not finish'}),10000);
+      const original = card._hass.callService.bind(card._hass);
+      card._hass = {...card._hass,callService:async (...args) => {
+        try {
+          const result = await original(...args);
+          clearTimeout(timeout);
+          resolve({ok:true,domain:args[0],service:args[1],entity:args[2].entity_id});
+          return result;
+        } catch (error) {
+          clearTimeout(timeout);
+          resolve({ok:false,error:String(error)});
+          throw error;
+        }
+      }};
+      card.shadowRoot.querySelector('[data-action=reconnect]').click();
+    });
+  });
+  assert.equal(retryResult.ok,true,JSON.stringify(retryResult));
+  assert.equal(retryResult.domain,'homeassistant');
+  assert.equal(retryResult.service,'update_entity');
+  assert.ok(retryResult.entity.startsWith('light.'));
   const cdp = await context.newCDPSession(page);
   await cdp.send('Performance.enable');
   const duration = async() => (await cdp.send('Performance.getMetrics')).metrics.find(m=>m.name==='TaskDuration').value;

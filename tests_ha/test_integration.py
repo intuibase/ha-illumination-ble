@@ -72,6 +72,7 @@ class FakeCoordinator:
         self.device_name = "Lampki testowe"
         self.data = LightState(True, 0.5, WorkingMode.EFFECT, 2, 2, "1.0.3")
         self.last_update_success = True
+        self.last_exception = None
 
     async def execute(self, operation):
         self.lamp = FakeLamp(self.data)

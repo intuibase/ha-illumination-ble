@@ -47,6 +47,13 @@ class IlluminationLight(LampEntity, LightEntity):
         return ColorMode.ONOFF if self.effect and self.effect != EFFECT_OFF else ColorMode.BRIGHTNESS
 
     @property
+    def capability_attributes(self):
+        # HA retains capability attributes when unavailable, but omits extras.
+        error = self.coordinator.last_exception if not self.coordinator.last_update_success else None
+        return {**super().capability_attributes,
+                "connection_error": (str(error) or type(error).__name__) if error is not None else None}
+
+    @property
     def extra_state_attributes(self):
         state = self.lamp_state
         return {"working_mode": state.working_mode.name.lower() if state and state.working_mode else None,
