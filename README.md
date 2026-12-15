@@ -117,7 +117,7 @@ reload resources and refresh your browser:
 lovelace:
   resource_mode: yaml
   resources:
-    - url: /illumination_ble/illumination-light-card.js?v=0.2.3
+    - url: /illumination_ble/illumination-light-card.js?v=1.0.0
       type: module
 ```
 
